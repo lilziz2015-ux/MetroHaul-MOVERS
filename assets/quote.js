@@ -84,6 +84,37 @@
     other: "other"
   };
 
+  function prefillFromHomepage() {
+    const params = new URLSearchParams(window.location.search);
+    const values = {
+      pickup_address: params.get("from"),
+      destination_address: params.get("to"),
+      move_date: params.get("date")
+    };
+
+    Object.entries(values).forEach(([name, value]) => {
+      const field = form.elements.namedItem(name);
+      if (field && value) field.value = value;
+    });
+
+    const incomingType = params.get("type");
+    const serviceField = form.elements.namedItem("service_type");
+    const quotePageTypes = {
+      residential: "residential",
+      apartment: "apartment",
+      office: "office",
+      loading: "loading",
+      delivery: "delivery",
+      "junk-removal": "junk"
+    };
+
+    if (serviceField && quotePageTypes[incomingType]) {
+      serviceField.value = quotePageTypes[incomingType];
+    }
+  }
+
+  prefillFromHomepage();
+
   function toBoolean(value) {
     return value === true ||
       value === "true" ||
