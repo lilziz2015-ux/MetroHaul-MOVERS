@@ -1019,20 +1019,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         )
       );
 
-    assignmentCrewMember.innerHTML = `
-      <option value="">
-        Select crew member
-      </option>
-    `;
+    const candidates = crewMembers.filter(member => !assignedIds.has(member.id));
+    assignmentCrewMember.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = candidates.length
+      ? "Select crew member"
+      : "No unassigned active crew members";
+    assignmentCrewMember.appendChild(placeholder);
 
-    crewMembers
-      .filter(
-        member =>
-          !assignedIds.has(
-            member.id
-          )
-      )
-      .forEach(
+    candidates.forEach(
         member => {
 
           const option =
@@ -4608,6 +4604,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       await openViewJob(
         job
       );
+
+      if (
+        params.get("assign") === "1" &&
+        ["SCHEDULED", "CONFIRMED"].includes(job.job_status)
+      ) {
+        openAssignCrew();
+        assignmentCrewMember?.focus();
+      }
     }
   }
 

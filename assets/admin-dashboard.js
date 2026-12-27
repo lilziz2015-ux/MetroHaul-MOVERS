@@ -1829,6 +1829,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       {
         title: "Upcoming moves without active crew",
         page: "jobs.html",
+        action: "&amp;assign=1",
         items: jobs.filter(job =>
           ["SCHEDULED", "CONFIRMED"].includes(job.job_status) &&
           isUpcoming(job.move_date) &&
@@ -1856,14 +1857,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     ];
 
     const openGroups = groups.filter(group => group.items.length);
-    workQueue.innerHTML = openGroups.map(group => `
-      <details>
+    workQueue.innerHTML = openGroups.map((group, index) => `
+      <details${index === 0 ? " open" : ""}>
         <summary>${escapeHTML(group.title)} (${group.items.length})</summary>
         <ul>
           ${group.items.map(item => `
             <li>
-              <a href="${group.page}?id=${encodeURIComponent(item.id)}">
-                ${escapeHTML(group.label(item))}
+              <a href="${group.page}?id=${encodeURIComponent(item.id)}${group.action || ""}">
+                ${group.action ? "Assign crew · " : ""}${escapeHTML(group.label(item))}
               </a>
               <span> · ${escapeHTML(group.detail(item))}</span>
             </li>

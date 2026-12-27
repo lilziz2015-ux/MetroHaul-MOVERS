@@ -95,7 +95,7 @@
 
   <link
     rel="stylesheet"
-    href="assets/style.css?v=3"
+    href="assets/style.css?v=4"
   >
 
   <!-- MOVING COMPANY SCHEMA -->
@@ -318,16 +318,16 @@
 
             <a
               class="btn btn-primary"
-              href="tel:+15717199575"
+              href="#start-quote"
             >
-              Call 571-719-9575
+              Get My Free Quote
             </a>
 
             <a
               class="btn btn-ghost"
-              href="quote.html"
+              href="tel:+15717199575"
             >
-              Get My Free Quote
+              Call 571-719-9575
             </a>
 
           </div>
@@ -354,6 +354,7 @@
         <!-- HERO QUOTE CARD -->
 
         <aside
+          id="start-quote"
           class="quote-card"
           aria-label="Quick moving quote"
         >
@@ -367,12 +368,8 @@
           </h2>
 
           <p>
-            Start with your locations and preferred move date.
-            Your answers will carry into the full quote request.
-          </p>
-
-          <p>
-            Prefer to talk? <a href="tel:+15717199575"><strong>Call 571-719-9575</strong></a>
+            Choose a service and enter your pickup city or ZIP.
+            Add a destination or date if you already know them.
           </p>
 
           <form
@@ -383,57 +380,8 @@
 
             <div class="field full">
 
-              <label for="hero-from">
-                Moving from
-              </label>
-
-              <input
-                id="hero-from"
-                name="from"
-                type="text"
-                placeholder="City or ZIP code"
-                autocomplete="address-level2"
-                required
-              >
-
-            </div>
-
-            <div class="field full">
-
-              <label for="hero-to">
-                Moving to
-              </label>
-
-              <input
-                id="hero-to"
-                name="to"
-                type="text"
-                placeholder="City or ZIP code"
-                autocomplete="address-level2"
-                required
-              >
-
-            </div>
-
-            <div class="field">
-
-              <label for="hero-date">
-                Move date
-              </label>
-
-              <input
-                id="hero-date"
-                type="date"
-                name="date"
-                required
-              >
-
-            </div>
-
-            <div class="field">
-
               <label for="hero-type">
-                Move type
+                Service
               </label>
 
               <select
@@ -466,6 +414,53 @@
                 </option>
 
               </select>
+
+            </div>
+
+            <div class="field full">
+
+              <label for="hero-from">
+                Moving from
+              </label>
+
+              <input
+                id="hero-from"
+                name="from"
+                type="text"
+                placeholder="City or ZIP code"
+                autocomplete="address-level2"
+                required
+              >
+
+            </div>
+
+            <div class="field full">
+
+              <label for="hero-to">
+                Moving to (optional)
+              </label>
+
+              <input
+                id="hero-to"
+                name="to"
+                type="text"
+                placeholder="City or ZIP code"
+                autocomplete="address-level2"
+              >
+
+            </div>
+
+            <div class="field">
+
+              <label for="hero-date">
+                Preferred date (optional)
+              </label>
+
+              <input
+                id="hero-date"
+                type="date"
+                name="date"
+              >
 
             </div>
 

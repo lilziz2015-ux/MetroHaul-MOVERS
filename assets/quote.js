@@ -120,6 +120,10 @@
 
   const serviceField = form.elements.namedItem("service_type");
   const inventoryHelp = document.getElementById("quoteInventoryHelp");
+  const destinationField = form.elements.namedItem("destination_address");
+  const destinationAccess = form.elements.namedItem("destination_stairs");
+  const destinationGroup = document.getElementById("quote-destination-field");
+  const accessGroup = document.getElementById("quote-destination-access");
   const inventoryGuidance = {
     residential: "List large furniture and appliances, an approximate box count, and anything you need help packing.",
     apartment: "List furniture and boxes, plus any elevator reservation, move-in window, or loading entrance the crew should know about.",
@@ -129,15 +133,24 @@
     junk: "List what you want removed and roughly how much there is. Tell us whether it is curbside, inside, or up stairs."
   };
 
-  function updateInventoryHelp() {
+  function updateServiceFields() {
     const guidance = inventoryGuidance[serviceField?.value];
     if (inventoryHelp && guidance) inventoryHelp.textContent = guidance;
+
+    const pickupOnly = serviceField?.value === "junk";
+    if (destinationGroup) destinationGroup.hidden = pickupOnly;
+    if (accessGroup) accessGroup.hidden = pickupOnly;
+    if (destinationField) {
+      destinationField.disabled = pickupOnly;
+      destinationField.required = !pickupOnly;
+    }
+    if (destinationAccess) destinationAccess.disabled = pickupOnly;
   }
 
   prefillFromHomepage();
-  updateInventoryHelp();
-  serviceField?.addEventListener("change", updateInventoryHelp);
-  window.addEventListener("pageshow", updateInventoryHelp);
+  updateServiceFields();
+  serviceField?.addEventListener("change", updateServiceFields);
+  window.addEventListener("pageshow", updateServiceFields);
 
   function toBoolean(value) {
     return value === true ||
@@ -638,7 +651,7 @@
       );
 
       form.reset();
-      updateInventoryHelp();
+      updateServiceFields();
       selectedPhotos = [];
       renderPhotoPreviews();
 

@@ -724,14 +724,49 @@ img {
 }
 
 .quote-steps .stepnav {
+  display: block;
   padding: 15px 0;
   border-bottom: 1px solid #242424;
-  color: #777;
+  color: #ddd;
   font-weight: 800;
 }
 
-.quote-steps .stepnav.active {
+.quote-steps .stepnav:hover,
+.quote-steps .stepnav:focus-visible {
   color: #fff;
+  text-decoration: underline;
+}
+
+.quote-steps p {
+  margin-top: 16px;
+}
+
+.quote-section-wrap {
+  padding-top: 36px;
+}
+
+.quote-section {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 0 20px;
+  border: 0;
+  border-bottom: 1px solid #303030;
+}
+
+.quote-section legend {
+  padding: 0;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+#start-quote,
+.quote-section {
+  scroll-margin-top: 110px;
+}
+
+.quote-form [hidden] {
+  display: none;
 }
 
 .quote-form {
