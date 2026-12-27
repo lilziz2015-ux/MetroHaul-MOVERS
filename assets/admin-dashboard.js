@@ -101,6 +101,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const todayJobsList =
     document.getElementById("dashboardTodayJobs");
 
+  const workQueue = document.getElementById("dashboardWorkQueue");
+
   const leadList =
     document.getElementById("dashboardLeadList");
 
@@ -793,6 +795,10 @@ document.addEventListener("DOMContentLoaded", async () => {
           amount_paid,
           balance_due,
           payment_status,
+
+          crew_assignments (
+            crew_member:crew_members (active)
+          ),
 
           customer:customers (
             id,
@@ -1809,9 +1815,68 @@ document.addEventListener("DOMContentLoaded", async () => {
      RENDER ALL
   ====================================================== */
 
+  function renderWorkQueue() {
+    if (!workQueue) return;
+
+    const groups = [
+      {
+        title: "New quotes to answer",
+        page: "leads.html",
+        items: leads.filter(lead => lead.status === "new").reverse(),
+        label: lead => leadName(lead),
+        detail: lead => serviceLabel(lead.service_type)
+      },
+      {
+        title: "Upcoming moves without active crew",
+        page: "jobs.html",
+        items: jobs.filter(job =>
+          ["SCHEDULED", "CONFIRMED"].includes(job.job_status) &&
+          isUpcoming(job.move_date) &&
+          !job.crew_assignments.some(assignment => assignment.crew_member?.active)
+        ),
+        label: job => job.job_number || "Scheduled move",
+        detail: job => formatDate(job.move_date)
+      },
+      {
+        title: "Estimates awaiting a response",
+        page: "estimates.html",
+        items: estimates.filter(estimate => estimate.status === "sent").reverse(),
+        label: estimate => estimate.estimate_number || "Sent estimate",
+        detail: estimate => money(estimate.total)
+      },
+      {
+        title: "Completed moves with a balance due",
+        page: "jobs.html",
+        items: jobs.filter(job =>
+          job.job_status === "COMPLETED" && numberValue(job.balance_due) > 0
+        ),
+        label: job => job.job_number || "Completed move",
+        detail: job => money(job.balance_due) + " due"
+      }
+    ];
+
+    const openGroups = groups.filter(group => group.items.length);
+    workQueue.innerHTML = openGroups.map(group => `
+      <details>
+        <summary>${escapeHTML(group.title)} (${group.items.length})</summary>
+        <ul>
+          ${group.items.map(item => `
+            <li>
+              <a href="${group.page}?id=${encodeURIComponent(item.id)}">
+                ${escapeHTML(group.label(item))}
+              </a>
+              <span> · ${escapeHTML(group.detail(item))}</span>
+            </li>
+          `).join("")}
+        </ul>
+      </details>
+    `).join("") || '<div class="admin-dashboard-empty">Nothing needs attention right now.</div>';
+  }
+
   function renderDashboard() {
     renderGreeting();
     renderStats();
+    renderWorkQueue();
     renderTodayJobs();
     renderLeads();
     renderUpcomingJobs();
@@ -2042,6 +2107,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (greeting) {
       greeting.textContent =
         "Dashboard could not be fully loaded.";
+    }
+
+    if (workQueue) {
+      workQueue.textContent = "The work queue could not be loaded. Reload the dashboard to try again.";
     }
 
     if (todayJobsList) {
