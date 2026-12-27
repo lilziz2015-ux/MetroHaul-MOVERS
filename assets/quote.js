@@ -111,9 +111,33 @@
     if (serviceField && quotePageTypes[incomingType]) {
       serviceField.value = quotePageTypes[incomingType];
     }
+
+    const leadSource = form.elements.namedItem("lead_source");
+    if (leadSource && params.get("utm_source")?.toLowerCase() === "facebook") {
+      leadSource.value = "Facebook / Instagram";
+    }
+  }
+
+  const serviceField = form.elements.namedItem("service_type");
+  const inventoryHelp = document.getElementById("quoteInventoryHelp");
+  const inventoryGuidance = {
+    residential: "List large furniture and appliances, an approximate box count, and anything you need help packing.",
+    apartment: "List furniture and boxes, plus any elevator reservation, move-in window, or loading entrance the crew should know about.",
+    office: "List desks, chairs, equipment, and boxes. Include any loading dock hours or building access rules.",
+    loading: "Tell us whether you need loading, unloading, or both. Include your truck or container size and the items the crew will handle.",
+    delivery: "List the pieces and their dimensions if you know them. Mention any narrow doors or stairs and whether you need the pieces placed in a specific room.",
+    junk: "List what you want removed and roughly how much there is. Tell us whether it is curbside, inside, or up stairs."
+  };
+
+  function updateInventoryHelp() {
+    const guidance = inventoryGuidance[serviceField?.value];
+    if (inventoryHelp && guidance) inventoryHelp.textContent = guidance;
   }
 
   prefillFromHomepage();
+  updateInventoryHelp();
+  serviceField?.addEventListener("change", updateInventoryHelp);
+  window.addEventListener("pageshow", updateInventoryHelp);
 
   function toBoolean(value) {
     return value === true ||
@@ -614,6 +638,7 @@
       );
 
       form.reset();
+      updateInventoryHelp();
       selectedPhotos = [];
       renderPhotoPreviews();
 
