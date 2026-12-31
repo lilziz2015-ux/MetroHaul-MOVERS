@@ -5,6 +5,21 @@ toggle?.setAttribute('aria-label','Open navigation menu');toggle?.setAttribute('
 document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>{nav?.classList.remove('open');toggle?.setAttribute('aria-expanded','false');}));
 const year=document.querySelector('[data-year]');if(year)year.textContent=new Date().getFullYear();
 
+const landingUrl = new URL(window.location.href);
+const landingParams = landingUrl.searchParams;
+if (landingParams.get('utm_source')?.toLowerCase() === 'google' &&
+    landingParams.get('utm_medium')?.toLowerCase() === 'cpc') {
+  for (const link of document.querySelectorAll('a[href*="quote.html"]')) {
+    const destination = new URL(link.href);
+    if (destination.origin !== landingUrl.origin || destination.pathname !== '/quote.html') continue;
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
+      const value = landingParams.get(key);
+      if (value) destination.searchParams.set(key, value);
+    }
+    link.href = destination.href;
+  }
+}
+
 const footerContainer=document.querySelector('.footer .container');
 if(footerContainer&&!footerContainer.querySelector('.footer-legal')){
   const legal=document.createElement('div');

@@ -113,8 +113,13 @@
     }
 
     const leadSource = form.elements.namedItem("lead_source");
-    if (leadSource && params.get("utm_source")?.toLowerCase() === "facebook") {
+    const source = params.get("utm_source")?.toLowerCase();
+    const medium = params.get("utm_medium")?.toLowerCase();
+    if (leadSource && source === "facebook") {
       leadSource.value = "Facebook / Instagram";
+    }
+    if (leadSource && source === "google" && medium === "cpc") {
+      leadSource.value = "Google Ads";
     }
   }
 
